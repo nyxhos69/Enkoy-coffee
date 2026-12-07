@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#230406">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;500;700&family=Noto+Serif+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --wine: #230406;
@@ -17,8 +17,8 @@
       --cream-muted: #c8b696;
       --gold: #e2b25c;
       --line: rgba(245, 235, 214, 0.22);
-      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, "Times New Roman", serif;
+      --sans: "Figtree", "Noto Sans Ethiopic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -48,13 +48,20 @@
       background: var(--wine);
       border-bottom: 1px solid var(--line);
     }
+    .navbar { display: flex; align-items: center; gap: 10px; max-width: 680px; margin: 0 auto; padding: 10px 0 10px 18px; }
     .catnav .rail {
-      display: flex; gap: 8px;
-      max-width: 680px; margin: 0 auto;
-      padding: 10px 18px;
+      display: flex; gap: 8px; flex: 1; min-width: 0;
+      padding-right: 18px;
       overflow-x: auto;
       scrollbar-width: none;
     }
+    .lang { flex: none; display: flex; border: 1px solid rgba(245, 235, 214, 0.5); border-radius: 999px; padding: 2px; }
+    .lang button {
+      border: 0; background: none; color: var(--cream);
+      padding: 6px 11px; border-radius: 999px;
+      font: 700 0.85rem var(--sans); cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--gold); color: var(--wine); }
     .catnav .rail::-webkit-scrollbar { display: none; }
     .catnav a {
       flex: none;
@@ -115,6 +122,7 @@
       border: 1px solid var(--line); background: none; padding: 0; cursor: zoom-in;
       color: var(--cream); text-align: left; font: inherit;
     }
+    .poster-row .wide { grid-column: 1 / -1; }
     .poster-row img { display: block; width: 100%; height: auto; }
     .poster-row span { display: block; padding: 8px 10px; font-size: 0.9rem; font-weight: 500; }
 
@@ -124,7 +132,7 @@
     }
     dialog.viewer::backdrop { background: rgba(15, 2, 3, 0.96); }
     .viewer .scroll { width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; }
-    .viewer img { display: block; width: 900px; max-width: none; margin: 0 auto; }
+    .viewer img { display: block; width: auto; max-width: none; margin: 0 auto; }
     .viewer .close {
       position: fixed; top: 12px; right: 12px; z-index: 2;
       padding: 10px 16px; border: 0; border-radius: 999px;
@@ -135,6 +143,7 @@
     /* About + contact */
     .about { margin-top: 64px; padding: 34px 0 10px; border-top: 1px solid var(--line); }
     .about p { margin-top: 12px; max-width: 60ch; color: rgba(245, 235, 214, 0.92); }
+    .about .catering { color: var(--gold); font-weight: 500; }
     .tagline { margin-top: 4px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--gold); }
 
     .contact { display: grid; gap: 12px; margin-top: 26px; }
@@ -199,20 +208,29 @@
   </header>
 
   <nav class="catnav" aria-label="Menu categories">
-    <div class="rail">
-      <a href="#breakfast" data-target="breakfast">Breakfast</a>
-      <a href="#lunch" data-target="lunch">Lunch</a>
-      <a href="#wrap" data-target="wrap">Wraps</a>
-      <a href="#fishchicken" data-target="fishchicken">Fish and chicken</a>
-      <a href="#pizza" data-target="pizza">Pizza</a>
-      <a href="#burger" data-target="burger">Burgers</a>
-      <a href="#juice" data-target="juice">Juice</a>
-      <a href="#yogurt" data-target="yogurt">Yogurt</a>
-      <a href="#pastry" data-target="pastry">Pastry</a>
-      <a href="#hot" data-target="hot">Hot drinks</a>
-      <a href="#cold" data-target="cold">Water and soft drinks</a>
-      <a href="#extra" data-target="extra">Extras</a>
-      <a href="#takeaway" data-target="takeaway">Takeaway packaging</a>
+    <div class="navbar">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="am" aria-pressed="false" lang="am">አማ</button>
+      </div>
+      <div class="rail">
+      <a href="#breakfast" data-target="breakfast" data-am="ቁርስ">Breakfast</a>
+      <a href="#lunch" data-target="lunch" data-am="ምሳ">Lunch</a>
+      <a href="#wrap" data-target="wrap" data-am="ራፕ">Wraps</a>
+      <a href="#fishchicken" data-target="fishchicken" data-am="አሳና ዶሮ">Fish and chicken</a>
+      <a href="#pizza" data-target="pizza" data-am="ፒዛ">Pizza</a>
+      <a href="#burger" data-target="burger" data-am="በርገር">Burgers</a>
+      <a href="#fasting" data-target="fasting" data-am="የጾም አገልግል">Fasting agelgel</a>
+      <a href="#specialagelgel" data-target="specialagelgel" data-am="ስፔሻል አገልግል">Special agelgel</a>
+      <a href="#tradbread" data-target="tradbread" data-am="ባህላዊ ዳቦና እንጀራ">Traditional bread</a>
+      <a href="#juice" data-target="juice" data-am="ጁስ">Juice</a>
+      <a href="#yogurt" data-target="yogurt" data-am="እርጎ">Yogurt</a>
+      <a href="#pastry" data-target="pastry" data-am="መጋገሪያ">Pastry</a>
+      <a href="#hot" data-target="hot" data-am="ትኩስ መጠጦች">Hot drinks</a>
+      <a href="#cold" data-target="cold" data-am="ውሃና ለስላሳ መጠጦች">Water and soft drinks</a>
+      <a href="#extra" data-target="extra" data-am="ተጨማሪዎች">Extras</a>
+      <a href="#takeaway" data-target="takeaway" data-am="ለይዞ መሄድ ማሸጊያ">Takeaway packaging</a>
+      </div>
     </div>
   </nav>
 
@@ -220,228 +238,285 @@
 
     <div class="group" id="food">
       <header>
-        <h2>Food</h2>
-        <p>Prices in birr.</p>
+        <h2 data-am="ምግቦች">Food</h2>
+        <p data-am="ዋጋ በብር።">Prices in birr.</p>
       </header>
       <section class="category" id="breakfast" aria-labelledby="breakfast-h">
-        <h3 id="breakfast-h">Breakfast</h3>
+        <h3 id="breakfast-h" data-am="ቁርስ">Breakfast</h3>
         <ul class="items">
-          <li><span class="name">Chechebsa Special</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Chechebsa Normal</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Ful Normal</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Ful Special</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Scrambled Egg</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Omelet Normal</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Omelet Special</span><span class="dots" aria-hidden="true"></span><span class="price">650</span></li>
-          <li><span class="name">Bula Genfo Special</span><span class="dots" aria-hidden="true"></span><span class="price">350</span></li>
-          <li><span class="name">Bula Genfo Normal</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Pancake</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
-          <li><span class="name">Avocado with Boiled Egg</span><span class="dots" aria-hidden="true"></span><span class="price">450</span></li>
+          <li><span class="name" data-am="ጨጨብሳ ስፔሻል">Chechebsa Special</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ጨጨብሳ ኖርማል">Chechebsa Normal</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ፉል ኖርማል">Foul Normal</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ፉል ስፔሻል">Foul Special</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="እንቁላል ፍርፍር">Scrambled Egg</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ኦምሌት ኖርማል">Omelet Normal</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ኦምሌት ስፔሻል">Omelet Special</span><span class="dots" aria-hidden="true"></span><span class="price">650</span></li>
+          <li><span class="name" data-am="ቡላ ገንፎ ስፔሻል">Bula Genfo Special</span><span class="dots" aria-hidden="true"></span><span class="price">350</span></li>
+          <li><span class="name" data-am="ቡላ ገንፎ ኖርማል">Bula Genfo Normal</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ፓንኬክ">Pancake</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
+          <li><span class="name" data-am="አቮካዶ ከተቀቀለ እንቁላል ጋር">Avocado with Boiled Egg</span><span class="dots" aria-hidden="true"></span><span class="price">450</span></li>
         </ul>
       </section>
       <section class="category" id="lunch" aria-labelledby="lunch-h">
-        <h3 id="lunch-h">Lunch</h3>
+        <h3 id="lunch-h" data-am="ምሳ">Lunch</h3>
         <ul class="items">
-          <li><span class="name">Tibs</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Tibs Firfir</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
-          <li><span class="name">Dulet</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
-          <li><span class="name">Key Wot / Alicha</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
-          <li><span class="name">Beyaynet</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Half-Half</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Shiro</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Tegabino</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Bozena Shiro</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
-          <li><span class="name">Spaghetti with Vegetable</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Spaghetti with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
-          <li><span class="name">Rice with Vegetable</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Rice with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
-          <li><span class="name">Injera Firfir</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Egg with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
-          <li><span class="name">Kikil</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="ጥብስ">Tibs</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="ጥብስ ፍርፍር">Tibs Firfir</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="ዱለት">Dulet</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="ቀይ ወጥ / አልጫ">Key Wot / Alicha</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="በየአይነት">Beyaynet</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ግማሽ ለግማሽ">Half-Half</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ሽሮ">Shiro</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ተጋቢኖ">Tegabino</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ቦዘና ሽሮ">Bozena Shiro</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
+          <li><span class="name" data-am="ስፓጌቲ በአትክልት">Spaghetti with Vegetable</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ስፓጌቲ በስጋ">Spaghetti with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
+          <li><span class="name" data-am="ሩዝ በአትክልት">Rice with Vegetable</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ሩዝ በስጋ">Rice with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
+          <li><span class="name" data-am="እንጀራ ፍርፍር">Injera Firfir</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="እንቁላል በስጋ">Egg with Meat</span><span class="dots" aria-hidden="true"></span><span class="price">400</span></li>
+          <li><span class="name" data-am="ቅቅል">Kikil</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
         </ul>
       </section>
       <section class="category" id="wrap" aria-labelledby="wrap-h">
-        <h3 id="wrap-h">Wraps</h3>
+        <h3 id="wrap-h" data-am="ራፕ">Wraps</h3>
         <ul class="items">
-          <li><span class="name">Vegetable Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
-          <li><span class="name">Beef Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Tuna Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">650</span></li>
-          <li><span class="name">Chicken Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
+          <li><span class="name" data-am="የአትክልት ራፕ">Vegetable Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="የበሬ ስጋ ራፕ">Beef Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="የቱና ራፕ">Tuna Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">650</span></li>
+          <li><span class="name" data-am="የዶሮ ራፕ">Chicken Wrap</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
         </ul>
       </section>
       <section class="category" id="fishchicken" aria-labelledby="fishchicken-h">
-        <h3 id="fishchicken-h">Fish and chicken</h3>
+        <h3 id="fishchicken-h" data-am="አሳና ዶሮ">Fish and chicken</h3>
         <ul class="items">
-          <li><span class="name">Fish Cutlet with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
-          <li><span class="name">Fish Gulash with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
-          <li><span class="name">Chicken Breast with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">800</span></li>
+          <li><span class="name" data-am="አሳ ኩትሌት በሩዝ">Fish Cutlet with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
+          <li><span class="name" data-am="አሳ ጉላሽ በሩዝ">Fish Gulash with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
+          <li><span class="name" data-am="የዶሮ ጡት በሩዝ">Chicken Breast with Rice</span><span class="dots" aria-hidden="true"></span><span class="price">800</span></li>
         </ul>
       </section>
       <section class="category" id="pizza" aria-labelledby="pizza-h">
-        <h3 id="pizza-h">Pizza</h3>
-        <p class="note">All pizzas are large.</p>
+        <h3 id="pizza-h" data-am="ፒዛ">Pizza</h3>
+        <p class="note" data-am="ሁሉም ፒዛዎች ትልቅ መጠን ናቸው።">All pizzas are large.</p>
         <ul class="items">
-          <li><span class="name">Tuna Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Margherita Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Vegetable Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Beef Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">750</span></li>
-          <li><span class="name">Chicken Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">850</span></li>
-          <li><span class="name">Special Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">900</span></li>
+          <li><span class="name" data-am="ቱና ፒዛ">Tuna Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="ማርጋሪታ ፒዛ">Margherita Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="የአትክልት ፒዛ">Vegetable Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="የበሬ ስጋ ፒዛ">Beef Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">750</span></li>
+          <li><span class="name" data-am="የዶሮ ፒዛ">Chicken Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">850</span></li>
+          <li><span class="name" data-am="ስፔሻል ፒዛ">Special Pizza</span><span class="dots" aria-hidden="true"></span><span class="price">900</span></li>
         </ul>
       </section>
       <section class="category" id="burger" aria-labelledby="burger-h">
-        <h3 id="burger-h">Burgers</h3>
+        <h3 id="burger-h" data-am="በርገር">Burgers</h3>
         <ul class="items">
-          <li><span class="name">Beef Burger</span><span class="dots" aria-hidden="true"></span><span class="price">480</span></li>
-          <li><span class="name">Cheese Burger</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
-          <li><span class="name">Special Burger</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
-          <li><span class="name">Chicken Burger</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
+          <li><span class="name" data-am="የበሬ ስጋ በርገር">Beef Burger</span><span class="dots" aria-hidden="true"></span><span class="price">480</span></li>
+          <li><span class="name" data-am="ቺዝ በርገር">Cheese Burger</span><span class="dots" aria-hidden="true"></span><span class="price">500</span></li>
+          <li><span class="name" data-am="ስፔሻል በርገር">Special Burger</span><span class="dots" aria-hidden="true"></span><span class="price">600</span></li>
+          <li><span class="name" data-am="የዶሮ በርገር">Chicken Burger</span><span class="dots" aria-hidden="true"></span><span class="price">700</span></li>
+        </ul>
+      </section>
+      <section class="category" id="fasting" aria-labelledby="fasting-h">
+        <h3 id="fasting-h" data-am="የጾም አገልግል">Fasting agelgel</h3>
+        <p class="note" data-am="አገልግል ለዋጋና ለትዕዛዝ ይደውሉ።">Serving platters. Call for prices and orders.</p>
+        <ul class="items">
+          <li><span class="name" data-am="ሽሮ">Shiro</span></li>
+          <li><span class="name" data-am="ምስር ወጥ">Misir Wot</span></li>
+          <li><span class="name" data-am="ክክ አልጫ">Kik Alicha</span></li>
+          <li><span class="name" data-am="ፋሰሊያ">Fasolia</span></li>
+          <li><span class="name" data-am="ድንች ወጥ">Dinich Wot</span></li>
+          <li><span class="name" data-am="ቀይ ስር">Beetroot</span></li>
+          <li><span class="name" data-am="ጎመን">Cabbage</span></li>
+        </ul>
+      </section>
+      <section class="category" id="specialagelgel" aria-labelledby="specialagelgel-h">
+        <h3 id="specialagelgel-h" data-am="ስፔሻል አገልግል">Special agelgel</h3>
+        <ul class="items">
+          <li><span class="name" data-am="ሙሉ ዶሮ ወጥ፣ ከ10 እንጀራና ከ12 እንቁላል ጋር">Full Doro Wot, with 10 injera and 12 eggs</span></li>
+          <li><span class="name" data-am="ስጋ ወጥ">Siga Wot</span></li>
+          <li><span class="name" data-am="አሊጫ ስጋ">Alicha Siga</span></li>
+          <li><span class="name" data-am="ጥብስ">Tibs</span></li>
+          <li><span class="name" data-am="ክትፎ ከእንቁላል ጋር">Kitfo, with eggs</span></li>
+        </ul>
+      </section>
+      <section class="category" id="tradbread" aria-labelledby="tradbread-h">
+        <h3 id="tradbread-h" data-am="ባህላዊ ዳቦና እንጀራ">Traditional bread</h3>
+        <ul class="items">
+          <li><span class="name" data-am="እንጀራ">Injera</span></li>
+          <li><span class="name" data-am="ዳቦ">Dabo</span></li>
+          <li><span class="name" data-am="ቆጮ">Kocho</span></li>
+          <li><span class="name" data-am="አነባበሮ">Anebabero</span></li>
         </ul>
       </section>
     </div>
 
     <div class="group" id="drinks">
       <header>
-        <h2>Drinks and bakery</h2>
-        <p>Prices in birr.</p>
+        <h2 data-am="መጠጦችና መጋገሪያዎች">Drinks and bakery</h2>
+        <p data-am="ዋጋ በብር።">Prices in birr.</p>
       </header>
       <section class="category" id="juice" aria-labelledby="juice-h">
-        <h3 id="juice-h">Juice</h3>
+        <h3 id="juice-h" data-am="ጁስ">Juice</h3>
         <ul class="items">
-          <li><span class="name">Special Juice</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Mixed Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Avocado Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Papaya Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Mixed Juice with Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">280</span></li>
+          <li><span class="name" data-am="ስፔሻል ጁስ">Special Juice</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ድብልቅ ጁስ">Mixed Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="አቮካዶ ጁስ">Avocado Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ፓፓያ ጁስ">Papaya Juice</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="ድብልቅ ጁስ ከቸኮሌት ጋር">Mixed Juice with Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">280</span></li>
         </ul>
       </section>
       <section class="category" id="yogurt" aria-labelledby="yogurt-h">
-        <h3 id="yogurt-h">Yogurt</h3>
+        <h3 id="yogurt-h" data-am="እርጎ">Yogurt</h3>
         <ul class="items">
-          <li><span class="name">Plain Yogurt</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
-          <li><span class="name">Yogurt with Honey</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
-          <li><span class="name">Yogurt with Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="ተራ እርጎ">Plain Yogurt</span><span class="dots" aria-hidden="true"></span><span class="price">250</span></li>
+          <li><span class="name" data-am="እርጎ ከማር ጋር">Yogurt with Honey</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
+          <li><span class="name" data-am="እርጎ ከቸኮሌት ጋር">Yogurt with Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">300</span></li>
         </ul>
       </section>
       <section class="category" id="pastry" aria-labelledby="pastry-h">
-        <h3 id="pastry-h">Pastry</h3>
+        <h3 id="pastry-h" data-am="መጋገሪያ">Pastry</h3>
         <ul class="items">
-          <li><span class="name">Cream Cakes</span><span class="dots" aria-hidden="true"></span><span class="price">150</span></li>
-          <li><span class="name">English Cake</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
-          <li><span class="name">Bonbolino</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
-          <li><span class="name">Donut</span><span class="dots" aria-hidden="true"></span><span class="price">80</span></li>
-          <li><span class="name">Defo Dabo</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
-          <li><span class="name">Anebabero</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
+          <li><span class="name" data-am="የክሬም ኬክ">Cream Cakes</span><span class="dots" aria-hidden="true"></span><span class="price">150</span></li>
+          <li><span class="name" data-am="እንግሊዝ ኬክ">English Cake</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
+          <li><span class="name" data-am="ቦምቦሊኖ">Bonbolino</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
+          <li><span class="name" data-am="ዶናት">Donut</span><span class="dots" aria-hidden="true"></span><span class="price">80</span></li>
+          <li><span class="name" data-am="ደፎ ዳቦ">Defo Dabo</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
+          <li><span class="name" data-am="አነባበሮ">Anebabero</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
         </ul>
       </section>
       <section class="category" id="hot" aria-labelledby="hot-h">
-        <h3 id="hot-h">Hot drinks</h3>
+        <h3 id="hot-h" data-am="ትኩስ መጠጦች">Hot drinks</h3>
         <ul class="items">
-          <li><span class="name">Jebena Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Tea</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Steam Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
-          <li><span class="name">Ginger Tea</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
-          <li><span class="name">Lemon Tea</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
-          <li><span class="name">Spris</span><span class="dots" aria-hidden="true"></span><span class="price">80</span></li>
-          <li><span class="name">Machine Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">90</span></li>
-          <li><span class="name">Macchiato</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
-          <li><span class="name">Flavored Tea</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
-          <li><span class="name">Milk</span><span class="dots" aria-hidden="true"></span><span class="price">120</span></li>
-          <li><span class="name">Cappuccino</span><span class="dots" aria-hidden="true"></span><span class="price">130</span></li>
-          <li><span class="name">Special Tea</span><span class="dots" aria-hidden="true"></span><span class="price">170</span></li>
-          <li><span class="name">Double Macchiato</span><span class="dots" aria-hidden="true"></span><span class="price">190</span></li>
-          <li><span class="name">Hot Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">200</span></li>
+          <li><span class="name" data-am="የጀበና ቡና">Jebena Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="ሻይ">Tea</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="ስቲም ቡና">Steam Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
+          <li><span class="name" data-am="የዝንጅብል ሻይ">Ginger Tea</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
+          <li><span class="name" data-am="የሎሚ ሻይ">Lemon Tea</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
+          <li><span class="name" data-am="ስፕሪስ">Spris</span><span class="dots" aria-hidden="true"></span><span class="price">80</span></li>
+          <li><span class="name" data-am="የማሽን ቡና">Machine Coffee</span><span class="dots" aria-hidden="true"></span><span class="price">90</span></li>
+          <li><span class="name" data-am="ማኪያቶ">Macchiato</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
+          <li><span class="name" data-am="ጣዕም ሻይ">Flavored Tea</span><span class="dots" aria-hidden="true"></span><span class="price">100</span></li>
+          <li><span class="name" data-am="ወተት">Milk</span><span class="dots" aria-hidden="true"></span><span class="price">120</span></li>
+          <li><span class="name" data-am="ካፑቺኖ">Cappuccino</span><span class="dots" aria-hidden="true"></span><span class="price">130</span></li>
+          <li><span class="name" data-am="ስፔሻል ሻይ">Special Tea</span><span class="dots" aria-hidden="true"></span><span class="price">170</span></li>
+          <li><span class="name" data-am="ዳብል ማኪያቶ">Double Macchiato</span><span class="dots" aria-hidden="true"></span><span class="price">190</span></li>
+          <li><span class="name" data-am="ትኩስ ቸኮሌት">Hot Chocolate</span><span class="dots" aria-hidden="true"></span><span class="price">200</span></li>
         </ul>
       </section>
       <section class="category" id="cold" aria-labelledby="cold-h">
-        <h3 id="cold-h">Water and soft drinks</h3>
+        <h3 id="cold-h" data-am="ውሃና ለስላሳ መጠጦች">Water and soft drinks</h3>
         <ul class="items">
-          <li><span class="name">½ Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">1 Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
-          <li><span class="name">2 Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">90</span></li>
-          <li><span class="name">Ambo Water</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
-          <li><span class="name">Soft Drinks</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
+          <li><span class="name" data-am="ግማሽ ሊትር ውሃ">½ Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="1 ሊትር ውሃ">1 Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
+          <li><span class="name" data-am="2 ሊትር ውሃ">2 Liter Water</span><span class="dots" aria-hidden="true"></span><span class="price">90</span></li>
+          <li><span class="name" data-am="አምቦ ውሃ">Ambo Water</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
+          <li><span class="name" data-am="ለስላሳ መጠጦች">Soft Drinks</span><span class="dots" aria-hidden="true"></span><span class="price">70</span></li>
         </ul>
       </section>
       <section class="category" id="extra" aria-labelledby="extra-h">
-        <h3 id="extra-h">Extras</h3>
+        <h3 id="extra-h" data-am="ተጨማሪዎች">Extras</h3>
         <ul class="items">
-          <li><span class="name">Extra Injera</span><span class="dots" aria-hidden="true"></span><span class="price">20</span></li>
-          <li><span class="name">Extra Bread</span><span class="dots" aria-hidden="true"></span><span class="price">20</span></li>
-          <li><span class="name">Honey</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Butter</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Yogurt</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="ተጨማሪ እንጀራ">Extra Injera</span><span class="dots" aria-hidden="true"></span><span class="price">20</span></li>
+          <li><span class="name" data-am="ተጨማሪ ዳቦ">Extra Bread</span><span class="dots" aria-hidden="true"></span><span class="price">20</span></li>
+          <li><span class="name" data-am="ማር">Honey</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="ቅቤ">Butter</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="እርጎ">Yogurt</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
         </ul>
       </section>
       <section class="category" id="takeaway" aria-labelledby="takeaway-h">
-        <h3 id="takeaway-h">Takeaway packaging</h3>
+        <h3 id="takeaway-h" data-am="ለይዞ መሄድ ማሸጊያ">Takeaway packaging</h3>
         <ul class="items">
-          <li><span class="name">Coffee Takeaway Cup</span><span class="dots" aria-hidden="true"></span><span class="price">30</span></li>
-          <li><span class="name">Burger Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Juice Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
-          <li><span class="name">Pizza Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
+          <li><span class="name" data-am="የቡና ኩባያ">Coffee Takeaway Cup</span><span class="dots" aria-hidden="true"></span><span class="price">30</span></li>
+          <li><span class="name" data-am="የበርገር ሳጥን">Burger Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="የጁስ ማሸጊያ">Juice Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">50</span></li>
+          <li><span class="name" data-am="የፒዛ ሳጥን">Pizza Takeaway Box</span><span class="dots" aria-hidden="true"></span><span class="price">60</span></li>
         </ul>
       </section>
     </div>
 
     <section class="posters" aria-labelledby="posters-h">
-      <h2 id="posters-h">Printed menus</h2>
-      <p>Tap a menu to see the full poster.</p>
+      <h2 id="posters-h" data-am="የታተሙ ምናሌዎች">Printed menus</h2>
+      <p data-am="ሙሉውን ምናሌ ለማየት ይንኩት።">Tap a menu to see the full poster.</p>
       <div class="poster-row">
         <button type="button" data-src="menu2.jpg" data-alt="Breakfast, lunch, pizza and burger menu poster">
           <img src="menu2.jpg" width="879" height="1216" loading="lazy" alt="">
-          <span>Food</span>
+          <span data-am="ምግቦች">Food</span>
         </button>
         <button type="button" data-src="menu1.jpg" data-alt="Drinks, juice, yogurt and pastry menu poster">
           <img src="menu1.jpg" width="879" height="1216" loading="lazy" alt="">
-          <span>Drinks and bakery</span>
+          <span data-am="መጠጦችና መጋገሪያዎች">Drinks and bakery</span>
+        </button>
+        <button type="button" class="wide" data-src="menu3.jpg" data-alt="Fasting agelgel, special agelgel and traditional bread menu">
+          <img src="menu3.jpg" width="1280" height="926" loading="lazy" alt="">
+          <span data-am="አገልግልና ባህላዊ ዳቦ">Agelgel and traditional bread</span>
         </button>
       </div>
     </section>
 
     <section class="about" aria-labelledby="about-h">
-      <h2 id="about-h">Enkoy Cafe and Catering</h2>
-      <div class="tagline">Good food. Good coffee. Good moments.</div>
-      <p>
+      <h2 id="about-h" data-am="እንኮይ ካፌ እና ኬተሪንግ">Enkoy Cafe and Catering</h2>
+      <div class="tagline" data-am="ጥሩ ምግብ። ጥሩ ቡና። ጥሩ ጊዜ።">Good food. Good coffee. Good moments.</div>
+      <p data-am="ለማለዳ ቡና ጎራ ሲሉ፣ ከቤተሰብዎ ጋር ባህላዊ ምግብ ሲካፈሉ፣ ወይም ዝግጅት ሲያቅዱ፣ ምርጡን በእንክብካቤና በትክክለኛ ጣዕም እናቀርባለን። ከባህላዊ የጀበና ቡናና ትኩስ ጁስ ጀምሮ እስከ ጣፋጭ የኢትዮጵያ ምግቦች፣ ጣፋጭ ኬኮችና ሁሉም እስከሚወዳቸው ምግቦች ድረስ፣ እያንዳንዱ ምግብና መጠጥ የማይረሳ እንዲሆን ተደርጎ ይዘጋጃል።">
         Whether you are stopping by for a morning coffee, sharing a traditional meal with family, or planning a catered event, we serve the best with care and authenticity. From traditional jebena coffee and fresh juices to hearty Ethiopian dishes, sweet treats and crowd-pleasing favorites, every bite and sip is made to be remembered.
+      </p>
+      <p class="catering" data-am="ለሠርግ፣ ለልደት ወይም ኬተሪንግ ለሚያስፈልጋቸው ማንኛውም ልዩ ዝግጅቶች፣ በእኛ ይተማመኑ።">
+        For weddings, birthdays or any special events that need catering, count on us.
       </p>
 
             <div class="contact">
         <a class="row primary" href="tel:+251911933501">
           <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
-          Call 0911 933 501
+          <span data-am="ይደውሉ 0911 933 501">Call 0911 933 501</span>
         </a>
         <div class="socials">
           <a class="tile" href="https://t.me/+251911933501" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram
+            <svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg><span data-am="ቴሌግራም">Telegram</span>
           </a>
           <a class="tile" href="https://wa.me/251911933501" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-am="ዋትስአፕ">WhatsApp</span>
           </a>
           <a class="tile" href="https://www.instagram.com/enkoycoffeeandcatering" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
+            <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span data-am="ኢንስታግራም">Instagram</span>
           </a>
           <a class="tile" href="https://www.tiktok.com/@enkoycoffeeandcatering" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok
+            <svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg><span data-am="ቲክቶክ">TikTok</span>
           </a>
         </div>
         <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Summit+Condominium" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-          Open map to Summit Condominium
+          <span data-am="ወደ ሰሚት ኮንዶሚኒየም ካርታ ይክፈቱ">Open map to Summit Condominium</span>
         </a>
       </div>
     </section>
 
   </main>
 
-  <footer>&copy; Enkoy Cafe &amp; Catering</footer>
+  <footer><span data-am="© እንኮይ ካፌ እና ኬተሪንግ">&copy; Enkoy Cafe &amp; Catering</span></footer>
 
   <dialog class="viewer" id="viewer" aria-label="Full-size menu poster">
-    <button type="button" class="close" id="viewer-close">Close</button>
+    <button type="button" class="close" id="viewer-close" data-am="ዝጋ">Close</button>
     <div class="scroll"><img id="viewer-img" src="" alt=""></div>
   </dialog>
 
   <script>
+    // Language switcher: English <-> Amharic (remembers the choice)
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll('[data-am]'));
+      els.forEach(function (el) { el.dataset.en = el.textContent.replace(/\s+/g, ' ').trim(); });
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+      function apply(lang) {
+        els.forEach(function (el) { el.textContent = lang === 'am' ? el.dataset.am : el.dataset.en; });
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('enkoy-lang', lang); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('enkoy-lang'); } catch (e) {}
+      var start = saved || ((navigator.language || '').toLowerCase().indexOf('am') === 0 ? 'am' : 'en');
+      if (start === 'am') apply('am');
+      btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
+    })();
+
     // Highlight the category chip for the section currently on screen
     (function () {
       var chips = Array.prototype.slice.call(document.querySelectorAll('.catnav a'));
